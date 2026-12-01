@@ -1,7 +1,10 @@
+
 import { saveToken } from "./auth";
+
 interface AuthResponse {
   access_token: string;
 }
+
 interface RegisterResponse {
   message: string;
   user: {
@@ -10,7 +13,8 @@ interface RegisterResponse {
   };
 }
 
-const API_URL = "http://localhost:3001";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export async function login(email: string, password: string) {
   const response = await fetch(`${API_URL}/auth/login`, {
@@ -25,13 +29,11 @@ export async function login(email: string, password: string) {
   });
 
   if (!response.ok) {
-    throw new Error("Invalid email or password");
+    throw new Error("Login failed");
   }
 
   const data: AuthResponse = await response.json();
-
   saveToken(data.access_token);
-
   return data;
 }
 
@@ -47,14 +49,10 @@ export async function register(email: string, password: string) {
     }),
   });
 
-if (!response.ok) {
-  const errorData = await response.json();
+  if (!response.ok) {
+    throw new Error("Registration failed");
+  }
 
-  throw new Error(
-    `Registration failed (${response.status}): ${JSON.stringify(errorData)}`
-  );
-}
-const data: RegisterResponse = await response.json();
-
-return data;
+  const data: RegisterResponse = await response.json();
+  return data;
 }

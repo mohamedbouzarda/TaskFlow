@@ -2,7 +2,8 @@
 import type { Task, TaskPriority, TaskStatus } from "../types/task";
 import { getToken } from "./auth";
 
-const API_URL = 'http://localhost:3001';
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 function getAuthHeaders() {
   const token = getToken();

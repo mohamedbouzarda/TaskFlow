@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { TaskPriority, TaskStatus } from "../../types/task";
+import type { TaskPriority, TaskStatus } from "../../types/task";
 
 type TaskFormProps = {
   onAddTask: (
@@ -10,7 +10,7 @@ type TaskFormProps = {
     status: TaskStatus,
     dueDate: string,
     priority: TaskPriority
-  ) => void;
+  ) => Promise<void>;
 };
 
 export default function TaskForm({ onAddTask }: TaskFormProps) {
@@ -46,9 +46,9 @@ export default function TaskForm({ onAddTask }: TaskFormProps) {
       setNewDueDate("");
       setNewPriority("Moyenne");
     } catch (error) {
-      console.error("Erreur lors de l'ajout de la tâche :", error);
+      console.error("Error creating task:", error);
       setSubmitError(
-        "Impossible d'enregistrer la tâche. Vérifiez la connexion au serveur et réessayez."
+        "Unable to save the task. Please check your connection and try again."
       );
     } finally {
       setIsSubmitting(false);
